@@ -157,14 +157,16 @@
     </div>
 
     <div class="container works-grid" data-gallery>
-      <!-- 01. Brand Film (비행기 모드) -->
+      <!-- 01. 비행기 모드 -->
       <button class="work-card is-btn" id="work-01" data-type="brand" data-reveal
-        data-modal-open data-title="Brand Film" data-desc="Campaign • 30–60s"
+        data-modal-open data-script-id="work-01"
+        data-title="비행기 모드 : 잠시 세상과 연결을 끊는 하루" data-desc="Travel · Talk · Music · Reality"
         data-img="./assets/img/work-01.jpg">
-        <img src="./assets/img/work-01.jpg" alt="Brand Film" loading="lazy">
+        <span class="script-badge">SCRIPT</span>
+        <img src="./assets/img/work-01.jpg" alt="비행기 모드" loading="lazy">
         <div class="work-cap">
-          <div class="work-title">Brand Film</div>
-          <div class="work-tag">Campaign</div>
+          <div class="work-title">비행기 모드</div>
+          <div class="work-tag">Original Script</div>
         </div>
       </button>
 
@@ -260,6 +262,16 @@
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const SCRIPTS = {
+      "work-01": {
+        quote: "세상이 요구하는 삶에 맞춰 살아온 우리. 하루쯤은 모든 연결을 끊고, 어디로든 떠나도 좋지 않을까.",
+        paragraphs: [
+          "끊임없이 울리는 알림, 반복되는 일상, 경쟁과 비교, 타인의 기대와 사회가 정해놓은 속도. 뒤처지지 않기 위해 쉼 없이 달려왔지만, 정작 자신이 어디로 향하고 있는지 돌아볼 여유조차 없었던 청춘들.",
+          "오늘만큼은 휴대전화의 비행기 모드를 켜고 자신을 둘러싼 사회의 소음으로부터 벗어난다. 해야 하는 일도, 증명해야 하는 것도, 누군가의 기대에 부응해야 할 이유도 없는 하루. 목적지와 시간에 얽매이지 않고 오롯이 자신의 마음이 향하는 곳으로 발걸음을 옮긴다.",
+          "우연히 발견한 골목을 걷고, 마음에 드는 음악을 들으며, 평소에는 삼켜야 했던 이야기들을 꺼낸다. 여행과 음악, 진솔한 대화가 어우러지는 과정 속에서 사회의 구성원으로 살아가기 위해 잠시 잊고 있었던 자신의 모습을 마주한다.",
+          "하루의 끝, 다시 세상과 연결되는 순간. 현실은 여전히 그 자리에 있지만, 적어도 오늘 하루만큼은 세상이 아닌 자신이 삶의 방향을 결정했다.",
+          "《비행기 모드》는 사회에 지친 청춘들이 일상의 궤도를 잠시 이탈하는 여행 리얼리티 콘텐츠이다. 더 잘 살아가기 위한 여행이 아닌, 아무것도 잘하지 않아도 되는 하루를 담는다."
+        ]
+      },
       "work-02": {
         quote: "가장 빽빽하게 닿아 있는 곳에서, 우리는 가장 완벽하게 혼자다.",
         paragraphs: [
@@ -317,7 +329,7 @@
       if (modalPanel) modalPanel.scrollTop = 0;
     });
 
-    // index.html 등에서 works.html#work-02 형태로 진입 시 자동 오픈
+    // index.html 등에서 works.html#work-01 형태로 진입 시 자동 오픈
     if (window.location.hash) {
       const targetBtn = document.querySelector(window.location.hash);
       if (targetBtn && targetBtn.hasAttribute("data-modal-open")) {
