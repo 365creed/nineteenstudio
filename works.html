@@ -8,12 +8,104 @@
   <link rel="icon" href="assets/img/og.jpg" />
   <link rel="stylesheet" href="assets/css/styles.css?v=1" />
 
-    <!-- favicon -->
+  <!-- favicon -->
   <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
   <link rel="icon" href="./assets/img/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./assets/img/favicon-192.png">
 
   <script src="assets/js/main.js?v=1" defer></script>
+
+  <style>
+    /* 카드 우측 상단 SCRIPT 배지 */
+    .work-card {
+      position: relative;
+    }
+    .script-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(11, 12, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #d4f056;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    /* 모달 스크롤 및 레이아웃 보강 */
+    .modal-panel {
+      max-height: 88vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+    .modal-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-panel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    /* 모달 대본 영역 */
+    .modal-script {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+    .modal-script[hidden] {
+      display: none;
+    }
+    .script-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d4f056;
+    }
+    .script-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d4f056;
+    }
+    .script-quote {
+      margin: 0 0 18px 0;
+      padding: 12px 14px;
+      border-left: 2px solid #d4f056;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 0 8px 8px 0;
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .script-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .script-body p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      line-height: 1.82;
+      word-break: keep-all;
+    }
+  </style>
 </head>
 
 <body>
@@ -51,7 +143,7 @@
     <div class="container">
       <div class="hero-kicker" data-reveal>WORKS</div>
       <h1 class="h1" data-reveal>Selected projects & stories.</h1>
-      <p class="muted" data-reveal>카드를 클릭하면 크게 볼 수 있어요.</p>
+      <p class="muted" data-reveal>카드를 클릭하면 상세 정보와 대본을 확인할 수 있어요.</p>
     </div>
   </section>
 
@@ -65,32 +157,54 @@
     </div>
 
     <div class="container works-grid" data-gallery>
+      <!-- 01. Brand Film (비행기 모드) -->
       <button class="work-card is-btn" id="work-01" data-type="brand" data-reveal
         data-modal-open data-title="Brand Film" data-desc="Campaign • 30–60s"
         data-img="./assets/img/work-01.jpg">
-        <img src="./assets/img/work-01.jpg" alt="" loading="lazy">
-        <div class="work-cap"><div class="work-title">Brand Film</div><div class="work-tag">Campaign</div></div>
+        <img src="./assets/img/work-01.jpg" alt="Brand Film" loading="lazy">
+        <div class="work-cap">
+          <div class="work-title">Brand Film</div>
+          <div class="work-tag">Campaign</div>
+        </div>
       </button>
 
+      <!-- 02. 지하철 뚜벅이 -->
       <button class="work-card is-btn" id="work-02" data-type="ad" data-reveal
-        data-modal-open data-title="Commercial" data-desc="Product • Studio"
+        data-modal-open data-script-id="work-02"
+        data-title="지하철 뚜벅이" data-desc="Hyper-Realism • Daily Drama"
         data-img="./assets/img/work-02.jpg">
-        <img src="./assets/img/work-02.jpg" alt="" loading="lazy">
-        <div class="work-cap"><div class="work-title">Commercial</div><div class="work-tag">Product</div></div>
+        <span class="script-badge">SCRIPT</span>
+        <img src="./assets/img/work-02.jpg" alt="지하철 뚜벅이" loading="lazy">
+        <div class="work-cap">
+          <div class="work-title">지하철 뚜벅이</div>
+          <div class="work-tag">Original Script</div>
+        </div>
       </button>
 
+      <!-- 03. On Air : 밤마다 켜지는 방송실 -->
       <button class="work-card is-btn" id="work-03" data-type="interview" data-reveal
-        data-modal-open data-title="Interview" data-desc="People • Story"
+        data-modal-open data-script-id="work-03"
+        data-title="On Air : 밤마다 켜지는 방송실" data-desc="Sound Mystery • Thriller"
         data-img="./assets/img/work-03.jpg">
-        <img src="./assets/img/work-03.jpg" alt="" loading="lazy">
-        <div class="work-cap"><div class="work-title">Interview</div><div class="work-tag">Story</div></div>
+        <span class="script-badge">SCRIPT</span>
+        <img src="./assets/img/work-03.jpg" alt="On Air : 밤마다 켜지는 방송실" loading="lazy">
+        <div class="work-cap">
+          <div class="work-title">On Air : 밤마다 켜지는 방송실</div>
+          <div class="work-tag">Original Script</div>
+        </div>
       </button>
 
+      <!-- 04. 그별과 이별 -->
       <button class="work-card is-btn" id="work-04" data-type="short" data-reveal
-        data-modal-open data-title="Short-form" data-desc="Reels • TikTok"
+        data-modal-open data-script-id="work-04"
+        data-title="그별과 이별" data-desc="SF Mystery • Youth"
         data-img="./assets/img/work-04.jpg">
-        <img src="./assets/img/work-04.jpg" alt="" loading="lazy">
-        <div class="work-cap"><div class="work-title">Short-form</div><div class="work-tag">Reels</div></div>
+        <span class="script-badge">SCRIPT</span>
+        <img src="./assets/img/work-04.jpg" alt="그별과 이별" loading="lazy">
+        <div class="work-cap">
+          <div class="work-title">그별과 이별</div>
+          <div class="work-tag">Original Script</div>
+        </div>
       </button>
     </div>
   </section>
@@ -116,6 +230,13 @@
         <div class="modal-text">
           <h3 class="h3" data-modal-title></h3>
           <p class="muted" data-modal-desc></p>
+
+          <!-- 대본 출력 영역 -->
+          <div class="modal-script" data-modal-script hidden>
+            <div class="script-label">Treatment &amp; Script</div>
+            <blockquote class="script-quote" data-script-quote></blockquote>
+            <div class="script-body" data-script-body></div>
+          </div>
         </div>
       </div>
     </div>
@@ -135,5 +256,75 @@
     </div>
   </div>
 </footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const SCRIPTS = {
+      "work-02": {
+        quote: "가장 빽빽하게 닿아 있는 곳에서, 우리는 가장 완벽하게 혼자다.",
+        paragraphs: [
+          "어깨와 어깨 사이에 틈이 없다. 열차가 지하 터널의 어둠으로 밀려 들어가자 유리창 밖 풍경이 지워지고, 차가운 형광등 아래 흐릿한 제 얼굴만 남는다. 모두가 고개를 숙인 채 작은 액정 빛 속으로 숨어들어 각자의 경계를 세운다.",
+          "급정거와 함께 객차의 불이 짧게 점멸한다. 어둠이 내린 3초의 정적 속에서 얕은 한숨과 낡은 구두가 바닥을 긁는 진동이 선명하게 깨어난다. 닿아 있으되 침범하지 않는 사람들의 체온과 침묵의 밀도가 비로소 감지된다.",
+          "다시 불이 들어오고 열차가 플랫폼에 멎는다. 인파에 섞여 문밖으로 걸어 나오는 발끝에는 더 이상 쫓기는 기색이 없다. 거대한 익명성 속에서 오늘 하루를 온전히 제 발로 버텨낸 사람만이 가질 수 있는 고요한 자존감이 남는다."
+        ]
+      },
+      "work-03": {
+        quote: "외면당한 진실은 사라지지 않는다. 가장 조용한 밤에 기어이 제 주파수를 찾을 뿐.",
+        paragraphs: [
+          "낮 동안 학교의 모든 소리를 통제하던 방송실의 전원이 내려간다. 어둠이 내린 자정, 닫힌 문 위에서 붉은 ‘ON AIR’ 불빛이 홀로 점등된다. 아무도 손대지 않은 믹서의 페이더가 천천히 올라가고, 텅 빈 복도와 교실의 스피커로 거친 노이즈가 흘러나온다.",
+          "스피커를 채우는 것은 비명이나 원망이 아니다. 1년 전 그날, 모두가 듣지 못했다고 합의했던 얕은 숨소리와 망설이는 발자국, 그리고 도움을 청하던 아주 작은 기척이다. 침묵 속에 묻어두었던 소리가 증폭되어 어둠을 찢는다.",
+          "아침이 오고 다시 전원이 연결되지만, 방송실 문 위의 붉은 빛은 완전히 꺼지지 않은 채 미세한 잔광을 남긴다. 한 번 들려버린 소리는 결코 지워지지 않는 잔향이 되어 공간에 맴돈다."
+        ]
+      },
+      "work-04": {
+        quote: "이미 끝난 마음의 빛이 뒤늦게 도착했음을 깨닫는 시간의 격차.",
+        paragraphs: [
+          "밤하늘의 같은 좌표를 올려다보지만, 두 눈이 담고 있는 것은 각자의 기억 속에 투영된 서로 다른 빛이다. 영원을 말하던 시절의 온기는 그대로인데, 시간은 이미 두 사람을 서로 다른 궤도로 밀어내고 있다.",
+          "연락이 뜸해지고 대화가 줄어드는 것은 마음이 식어서가 아니다. 빛이 도달하기까지 걸리는 거리가 멀어졌을 뿐이다. 우리는 상대의 현재가 아니라, 아주 오래전에 출발한 잔상을 마주 보며 한 시절을 유예한다.",
+          "어둠이 깊어질수록 별이 또렷해지듯, 부재가 선명해진 자리에서 비로소 그 시절의 모양이 완성된다. 수백 년 전 이미 소멸한 별이 오늘 밤 가장 밝게 반짝이듯, 지나간 관계는 상실이 아니라 내 안에 영구히 도착한 하나의 빛으로 남는다."
+        ]
+      }
+    };
+
+    const modalPanel = document.querySelector(".modal-panel");
+    const scriptWrap = document.querySelector("[data-modal-script]");
+    const scriptQuote = document.querySelector("[data-script-quote]");
+    const scriptBody = document.querySelector("[data-script-body]");
+
+    function renderScript(scriptId) {
+      const data = SCRIPTS[scriptId];
+      if (!data) {
+        scriptWrap.hidden = true;
+        scriptQuote.textContent = "";
+        scriptBody.innerHTML = "";
+        return;
+      }
+
+      scriptQuote.textContent = data.quote;
+      scriptBody.innerHTML = "";
+      data.paragraphs.forEach((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        scriptBody.appendChild(p);
+      });
+      scriptWrap.hidden = false;
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-modal-open]");
+      if (!btn) return;
+      renderScript(btn.dataset.scriptId);
+      if (modalPanel) modalPanel.scrollTop = 0;
+    });
+
+    // index.html 등에서 works.html#work-02 형태로 진입 시 자동 오픈
+    if (window.location.hash) {
+      const targetBtn = document.querySelector(window.location.hash);
+      if (targetBtn && targetBtn.hasAttribute("data-modal-open")) {
+        setTimeout(() => targetBtn.click(), 120);
+      }
+    }
+  });
+</script>
 </body>
 </html>
